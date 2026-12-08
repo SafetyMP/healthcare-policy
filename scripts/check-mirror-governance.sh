@@ -24,28 +24,16 @@ if [[ -d "$ROOT/.git" ]]; then
   done < <(git -C "$ROOT" ls-files '*.rego' 2>/dev/null || true)
 fi
 
-echo "== mirror: canonical pointer =="
-POINTER="$ROOT/.harness/canonical-pointer"
-if [[ ! -f "$POINTER" ]]; then
-  echo "MISSING: .harness/canonical-pointer (run canonical sync-policy-repo.sh)" >&2
+echo "== mirror: canonical pointer and bundle fingerprint =="
+# shellcheck source=lib/portfolio.sh
+source "$ROOT/scripts/lib/portfolio.sh"
+if [[ ! -s "$ROOT/authz.rego" ]]; then
+  echo "MISSING or empty authz.rego" >&2
   errors=$((errors + 1))
 else
-  grep -q 'canonical_repo:' "$POINTER" || { echo "BAD pointer: canonical_repo" >&2; errors=$((errors + 1)); }
-  grep -q 'canonical_commit:' "$POINTER" || { echo "BAD pointer: canonical_commit" >&2; errors=$((errors + 1)); }
-  grep -q 'rego_bundle_hash:' "$POINTER" || { echo "BAD pointer: rego_bundle_hash" >&2; errors=$((errors + 1)); }
-fi
-
-echo "== mirror: rego bundle hash =="
-if [[ -f "$POINTER" ]]; then
-  # shellcheck source=lib/portfolio.sh
-  if [[ -f "$ROOT/scripts/lib/portfolio.sh" ]]; then
-    source "$ROOT/scripts/lib/portfolio.sh"
-    expected="$(portfolio_field "$POINTER" rego_bundle_hash)"
-    actual="$(portfolio_rego_bundle_hash "$ROOT")"
-    if [[ -n "$expected" && "$expected" != "pending-sync" && "$expected" != "$actual" ]]; then
-      echo "HASH MISMATCH: pointer=$expected files=$actual" >&2
-      errors=$((errors + 1))
-    fi
+  actual="$(portfolio_rego_bundle_hash "$ROOT")"
+  if ! lean -DwarningAsError=true --run formal/Publication.lean .harness/canonical-pointer "$actual"; then
+    errors=$((errors + 1))
   fi
 fi
 

@@ -1,5 +1,5 @@
 # Canonical source pointer — updated by Healthcare-Data-Exchange sync-policy-repo.sh
 canonical_repo: https://github.com/SafetyMP/Healthcare-Data-Exchange
-canonical_commit: 1808fa172c9b503982b85842669ecf9d9d311bbb
+canonical_commit: e46ea1106276cd36ae73bc229ca4778b8e5b2c4d
 rego_bundle_hash: 69ef166ed5ccb51a19df0518a41695b1ed077ee23ca7a141a0104d1108766309
 synced_at: 2026-07-19T03:50:07Z

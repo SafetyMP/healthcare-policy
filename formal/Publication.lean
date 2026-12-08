@@ -34,13 +34,57 @@ def readPointer (contents : String) : Except String Pointer := do
   return ⟨← field lines "canonical_repo", ← field lines "canonical_commit",
     ← field lines "rego_bundle_hash"⟩
 
+abbrev Files := List (String × String)
+
+/-- File names bind each Git blob to its intended place in the deployment. -/
+def sameFiles (published mirror : Files) : Bool := decide (published.Perm mirror)
+
+theorem exact_file_binding {published mirror : Files} (ok : sameFiles published mirror = true)
+    (name blob : String) : (name, blob) ∈ published ↔ (name, blob) ∈ mirror := by
+  have perm : published.Perm mirror := of_decide_eq_true ok
+  exact perm.mem_iff
+
+private def deployable (name : String) :=
+  name.endsWith ".rego" && !name.endsWith "_test.rego"
+
+private def git (checkout : String) (args : Array String) : IO String :=
+  IO.Process.run { cmd := "git", args := #["-C", checkout] ++ args }
+
+def checkSource (checkout : String) (pointer : Pointer) : IO Unit := do
+  -- CI supplies the canonical default branch at HEAD with its full history.
+  unless (← git checkout #["cat-file", "-t", pointer.commit]).trimAscii == "commit" do
+    throw (IO.userError "the recorded revision must be a commit object")
+  let _ ← git checkout #["merge-base", "--is-ancestor", pointer.commit, "HEAD"]
+  let tree ← git checkout #["ls-tree", "-z", pointer.commit ++ ":policy"]
+  let mut published : Files := []
+  for entry in (tree.splitOn "\x00").filter (!·.isEmpty) do
+    let header :: parts := entry.splitOn "\t" | throw (IO.userError "invalid Git tree record")
+    if parts.isEmpty then throw (IO.userError "missing Git tree path")
+    let name := String.intercalate "\t" parts
+    if deployable name then
+      let [mode, "blob", oid] := header.splitOn " " | throw (IO.userError "expected a policy blob")
+      unless mode == "100644" || mode == "100755" do throw (IO.userError "expected regular Rego file")
+      published := (name, oid) :: published
+  let mut mirror : Files := []
+  for entry in ← (← IO.currentDir).readDir do
+    if deployable entry.fileName then
+      unless (← entry.path.symlinkMetadata).type == .file do
+        throw (IO.userError "expected regular mirror file")
+      let oid ← git checkout #["hash-object", "--no-filters", "--", entry.path.toString]
+      mirror := (entry.fileName, oid.trimAscii.toString) :: mirror
+  unless !published.isEmpty && sameFiles published mirror do
+    throw (IO.userError "mirror files differ from the named canonical commit under policy/")
+
 end Publication
 
 def main (args : List String) : IO UInt32 := do
-  let [path, digest] := args | IO.eprintln "usage: Publication.lean POINTER COMPUTED_SHA256"; return 2
+  let [path, digest] := args | IO.eprintln "expected POINTER SHA256"; return 2
   match Publication.readPointer (← IO.FS.readFile path) with
   | .error message => IO.eprintln message; return 1
   | .ok pointer =>
-    if Publication.agrees pointer digest then return 0
-    IO.eprintln "Unverified publication. Check the canonical URL, full commit and computed SHA-256."
-    return 1
+    unless Publication.agrees pointer digest do
+      IO.eprintln "Unverified publication. Check the canonical URL, full commit and computed SHA-256."
+      return 1
+    if let some checkout ← IO.getEnv "CHEX_CANONICAL_CHECKOUT" then
+      Publication.checkSource checkout pointer
+    return 0

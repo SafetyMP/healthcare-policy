@@ -55,6 +55,10 @@ Profile: **policy-mirror** · Portfolio: [`specs/portfolio.yaml`](specs/portfoli
 ./scripts/sync-policy-repo.sh   # pushes policy mirror here
 ```
 
+### Verify the publication fingerprint with Lean
+
+With Elan installed, run `./scripts/verify.sh`. The normal mirror gate computes SHA-256 from the bundled Rego bytes and passes it to the [Lean publication check](formal/Publication.lean). A passing check requires exactly one canonical URL, full 40-character commit and full 64-character bundle hash. Lean proves that acceptance entails the canonical repository URL, well-formed hexadecimal identifiers and equality to the computed digest. An empty, pending, ambiguous or mismatched fingerprint fails verification. The shell hashing helper, the origin of the bytes and the remote source revision remain independent trust assumptions. Receiver policy activation and consent propagation require evidence from the receiving gateway.
+
 ## Assets
 
 Diagram sources and PNG exports: [`docs/assets/`](docs/assets/README.md)

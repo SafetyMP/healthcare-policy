@@ -1,4 +1,4 @@
-import Std
+import Lean
 
 namespace Publication
 
@@ -33,6 +33,25 @@ def readPointer (contents : String) : Except String Pointer := do
   let lines := contents.splitOn "\n"
   return ⟨← field lines "canonical_repo", ← field lines "canonical_commit",
     ← field lines "rego_bundle_hash"⟩
+
+/-- The published policy owns the chex root; consent arrives separately over OPAL. -/
+def ownsPolicyOnly (roots : List String) := decide (roots = ["chex"])
+
+theorem accepted_roots (roots : List String) (ok : ownsPolicyOnly roots = true) :
+    roots = ["chex"] := of_decide_eq_true ok
+
+def checkRoots : IO Unit := do
+  let path : System.FilePath := ".manifest"
+  unless (← path.symlinkMetadata).type == .file do
+    throw (IO.userError "expected a regular .manifest file")
+  let text ← IO.FS.readFile path
+  let decoded : Except String (List String) := do
+    let manifest ← Lean.Json.parse text
+    Lean.fromJson? (← manifest.getObjVal? "roots")
+  match decoded with
+  | .ok roots => unless ownsPolicyOnly roots do
+      throw (IO.userError "expected the sole manifest root chex")
+  | .error message => throw (IO.userError s!"invalid manifest roots: {message}")
 
 abbrev Files := List (String × String)
 
@@ -79,6 +98,7 @@ end Publication
 
 def main (args : List String) : IO UInt32 := do
   let [path, digest] := args | IO.eprintln "expected POINTER SHA256"; return 2
+  Publication.checkRoots
   match Publication.readPointer (← IO.FS.readFile path) with
   | .error message => IO.eprintln message; return 1
   | .ok pointer =>

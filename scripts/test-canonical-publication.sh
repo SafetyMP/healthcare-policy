@@ -13,7 +13,7 @@ cp "$root/scripts/lib/portfolio.sh" "$fixture/scripts/lib/"
 cp "$root/.harness/canonical-pointer" "$fixture/.harness/"
 cp "$root/specs/portfolio.yaml" "$fixture/specs/"
 cp -R "$root/formal" "$fixture/"
-cp "$root/lean-toolchain" "$root"/*.rego "$fixture/"
+cp "$root/lean-toolchain" "$root/.manifest" "$root"/*.rego "$fixture/"
 cd "$fixture"
 extra="manifest-regression.rego"
 test ! -e "$extra"
@@ -27,3 +27,25 @@ if CHEX_CANONICAL_CHECKOUT="$canonical" ./scripts/check-mirror-governance.sh >ch
 fi
 grep -Fq "mirror files differ from the named canonical commit" check.log || { cat check.log >&2; exit 1; }
 echo "Canonical comparison rejected the extra file with unchanged local fingerprint."
+
+
+rm "$extra"
+for changed in '{"roots":["chex","consent"]}' '{"roots":[""]}' '{}' '{"roots":"chex"}' '{"roots":[""],"roots":["chex"]}'; do
+  printf '%s\n' "$changed" > .manifest
+  if ./scripts/check-mirror-governance.sh >check.log 2>&1; then
+    echo "invalid or broadened bundle roots passed verification" >&2
+    exit 1
+  fi
+  grep -Eq 'manifest root' check.log || { cat check.log >&2; exit 1; }
+done
+cp "$root/.manifest" .manifest
+git init -q
+mkdir -p nested
+touch nested/unaccounted.rego
+git add nested/unaccounted.rego
+if ./scripts/check-mirror-governance.sh >check.log 2>&1; then
+  echo "nested published policy passed the top-level inventory gate" >&2
+  exit 1
+fi
+grep -Fq 'nested policy outside the canonical publication inventory' check.log
+echo "Verified bundle-root and nested-policy rejection through the publication gate."

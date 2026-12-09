@@ -13,18 +13,26 @@ while IFS= read -r -d '' f; do
   errors=$((errors + 1))
 done < <(find "$ROOT" -maxdepth 1 -name '*_test.rego' -print0 2>/dev/null)
 
-if [[ -d "$ROOT/.git" ]]; then
-  while IFS= read -r f; do
-    case "$f" in
-      *_test.rego)
-        echo "FORBIDDEN tracked test file: $f" >&2
-        errors=$((errors + 1))
-        ;;
-    esac
-  done < <(git -C "$ROOT" ls-files '*.rego' 2>/dev/null || true)
+if [[ -e "$ROOT/.git" ]]; then
+  if ! git -C "$ROOT" ls-files -z -- '*.rego' | (
+    while IFS= read -r -d '' f; do
+      case "$f" in
+        *_test.rego)
+          echo "FORBIDDEN tracked test file: $f" >&2
+          exit 1
+          ;;
+        */*.rego)
+          echo "FORBIDDEN nested policy outside the canonical publication inventory: $f" >&2
+          exit 1
+          ;;
+      esac
+    done
+  ); then
+    errors=$((errors + 1))
+  fi
 fi
 
-echo "== mirror: canonical pointer and bundle fingerprint =="
+echo "== mirror: bundle roots, canonical pointer and fingerprint =="
 # shellcheck source=lib/portfolio.sh
 source "$ROOT/scripts/lib/portfolio.sh"
 if [[ ! -s "$ROOT/authz.rego" ]]; then

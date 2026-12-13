@@ -31,8 +31,24 @@ def field (lines : List String) (name : String) : Except String String :=
 
 def readPointer (contents : String) : Except String Pointer := do
   let lines := contents.splitOn "\n"
+  -- Restrict the pointer to the flat format emitted by sync-policy-repo.sh.
+  -- A second key with indentation or whitespace before ':' is ambiguous.
+  for line in lines do
+    if line.trimAscii.isEmpty || line.startsWith "#" then continue
+    let key :: _ := line.splitOn ":" | throw "missing pointer field"
+    unless ["canonical_repo", "canonical_commit", "rego_bundle_hash", "synced_at"].contains key &&
+        line.startsWith (key ++ ":") do
+      throw "unexpected canonical pointer field"
+  if (lines.filter (·.startsWith "synced_at:")).length > 1 then
+    throw "duplicate sync timestamp"
   return ⟨← field lines "canonical_repo", ← field lines "canonical_commit",
     ← field lines "rego_bundle_hash"⟩
+
+private def sample := "# sync\ncanonical_repo: https://example.org\ncanonical_commit: a\nrego_bundle_hash: b\n"
+#guard (readPointer sample).toOption.isSome
+#guard (readPointer (sample ++ "canonical_commit: c\n")).toOption.isNone
+#guard (readPointer (sample ++ " canonical_repo: other\n")).toOption.isNone
+#guard (readPointer (sample ++ "rego_bundle_hash : c\n")).toOption.isNone
 
 /-- The published policy owns the chex root; consent arrives separately over OPAL. -/
 def ownsPolicyOnly (roots : List String) := decide (roots = ["chex"])

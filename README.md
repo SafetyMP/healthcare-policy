@@ -1,5 +1,17 @@
 # healthcare-policy
 
+**What can the privacy officer tell Anna?** At 09:00 Anna withdraws research
+permission. You operate the gateway that controls access to her record.
+Before the next roster review, the privacy officer asks whether the gateway
+refused the study team’s next request. A premature
+assurance could mislead Anna. A blanket hold could delay unrelated work.
+
+[Compare two fictional gateway records](https://safetymp.github.io/Healthcare-Data-Exchange/#operator)
+and decide whether to confirm a denial or ask for a check. The rule and
+Anna’s consent reach the gateway through separate channels.
+
+## What this mirror publishes
+
 This repository publishes the Open Policy Agent (OPA) rule bundle that OPAL
 tracks for the synthetic [Healthcare Data Exchange](https://github.com/SafetyMP/Healthcare-Data-Exchange).
 **Do not edit Rego here.** The exchange owns the
@@ -7,7 +19,6 @@ tracks for the synthetic [Healthcare Data Exchange](https://github.com/SafetyMP/
 
 [Verify a checkout](#verify-the-publication-fingerprint-with-lean) ·
 [Inspect the publication record](.harness/canonical-pointer) ·
-[Try the operator case](https://safetymp.github.io/Healthcare-Data-Exchange/#operator) ·
 [Documentation](docs/README.md)
 
 [![Mirror checks](https://github.com/SafetyMP/healthcare-policy/actions/workflows/portfolio-verify.yml/badge.svg)](https://github.com/SafetyMP/healthcare-policy/actions/workflows/portfolio-verify.yml)

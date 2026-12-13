@@ -1,6 +1,24 @@
 # Research consent and exchange operations
 
-The privacy officer needs an answer about a particular receiving gateway after a patient withdraws research permission. The data steward records the withdrawal. The exchange operator traces it to the gateway that handles the next matching request. Two evidence files present the same researcher, patient, purpose, withdrawal and published rule. Choose what to report, then inspect the result with the officer’s question in mind. [Open the operator case](https://safetymp.github.io/Healthcare-Data-Exchange/#operator) · [Open its technical guide](https://safetymp.github.io/Healthcare-Data-Exchange/#operator-guide)
+The privacy officer needs an answer about a particular receiving gateway after a patient withdraws research permission. The data steward records the withdrawal. The exchange operator traces it to the gateway that handles the next matching request. Four fictional files ask about the same team, patient, purpose, withdrawal and published rule. Only the attached gateway observations change. Choose what to report, then inspect the result with the officer’s question in mind. [Open the operator case](https://safetymp.github.io/Healthcare-Data-Exchange/#operator) · [Open its technical guide](https://safetymp.github.io/Healthcare-Data-Exchange/#operator-guide)
+
+## Check the entire shift
+
+Look for a research read by the EU visiting team for Anna at the European gateway, after 09:00 and through 09:10 UTC. Try a file before opening the worked answers.
+
+[File A](https://safetymp.github.io/Healthcare-Data-Exchange/#operator/a) · [File B](https://safetymp.github.io/Healthcare-Data-Exchange/#operator/b) · [File C](https://safetymp.github.io/Healthcare-Data-Exchange/#operator/c) · [File D](https://safetymp.github.io/Healthcare-Data-Exchange/#operator/d)
+
+<details>
+<summary>Compare your handoff with the records</summary>
+
+| File | What the operator can report | Next step |
+| --- | --- | --- |
+| A | There is no gateway response for this check. | Request a matching observation. |
+| B | At 09:08 the gateway denied this request for lack of consent and returned zero fields. | Report the specific denial. Check again if the scope changes. |
+| C | One denial came too early, one concerned another team and one cited a different reason. | Request verification. Counting three denials would overstate the evidence. |
+| D | The gateway returned three fields at 09:04 and denied the 09:08 read. | Flag the earlier access and reconcile both responses with the privacy officer. The later denial cannot establish what happened to the earlier copy. |
+
+</details>
 
 ## Read the two paths
 

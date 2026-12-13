@@ -3,12 +3,13 @@
 **What can the privacy officer tell Anna?** At 09:00 Anna withdraws research
 permission. You operate the gateway that controls access to her record.
 Before the next roster review, the privacy officer asks whether the gateway
-refused the study team’s next request. A premature
+returned any fields to the study team after 09:00. A premature
 assurance could mislead Anna. A blanket hold could delay unrelated work.
 
-[Compare two fictional gateway records](https://safetymp.github.io/Healthcare-Data-Exchange/#operator)
-and decide whether to confirm a denial or ask for a check. The rule and
-Anna’s consent reach the gateway through separate channels.
+[Compare four fictional shift files](https://safetymp.github.io/Healthcare-Data-Exchange/#operator)
+and decide whether to confirm a particular denial, request verification or
+flag a permitted read. The rule and Anna’s consent reach the gateway through
+separate channels.
 
 ## What this mirror publishes
 
@@ -49,10 +50,11 @@ A matching bundle alone cannot show which rule or consent update a gateway used.
 
 ## How the mirror fits
 
-Anna withdrew research consent. Can the privacy officer say that a particular
-gateway refused the study team’s next matching request? In the
-[operator exercise](https://safetymp.github.io/Healthcare-Data-Exchange/#operator),
-compare the two fictional receiver records using three pieces of evidence.
+The published rule is the same in all four files. In
+[File D](https://safetymp.github.io/Healthcare-Data-Exchange/#operator/d)
+the 09:08 response shows a denial. Check the earlier response before
+briefing the privacy officer. Which part of the answer can you establish
+from each of these records?
 
 1. **Rule publication.** The [mirror check](scripts/check-mirror-governance.sh)
    identifies the bundle under review.

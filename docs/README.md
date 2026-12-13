@@ -1,27 +1,27 @@
-# Documentation map
+# Policy mirror documentation
 
-OPAL mirror. Do not edit `authz.rego` here. Start at the root [README](../README.md).
+The [mirror](../README.md) contains the published rule and a record of its
+source. All rule changes and OPA tests belong in
+[Healthcare Data Exchange](https://github.com/SafetyMP/Healthcare-Data-Exchange/tree/main/policy).
 
-- [Operator case and endpoint verification](./exchange-operations.md)
-- [DESIGN-PIVOT.md](./DESIGN-PIVOT.md)
-- [factory-overlay.md](./factory-overlay.md)
-
-Canonical policy and OPA tests: [Healthcare-Data-Exchange](https://github.com/SafetyMP/Healthcare-Data-Exchange) `policy/`.
+| Task | Start here |
+| --- | --- |
+| Review what was published | [Bundle files](../README.md#opal-bundle) and [verification commands](verification.md) |
+| Investigate one gateway after a withdrawal | [Operator exercise](https://safetymp.github.io/Healthcare-Data-Exchange/#operator) and [operations guide](exchange-operations.md) |
+| Compare joint and independent releases | [Release effort and receiver coverage](exchange-operations.md#measure-the-cost-of-independent-rule-publication) |
+| Understand the mirror’s scope | [Design history](DESIGN-PIVOT.md) and [canonical distribution decision](https://github.com/SafetyMP/Healthcare-Data-Exchange/blob/main/docs/adr/0007-opal-policy-mirror.md) |
+| Update the diagram or social preview | [Asset sources and renderer](assets/README.md) |
 
 ## Repository layout
 
-| Path | What it is |
+| Path | Responsibility |
 | --- | --- |
-| `authz.rego` | Mirrored policy. Pull requests that change it are rejected |
-| `scripts/` | Mirror verification and governance checks |
-| `specs/` | Portfolio profile |
-| `.harness/` | Canonical pointer used by verify |
-| `docs/` | This map |
-| `_archives/` | Not the mirror path |
+| [`formal/`](../formal/) | Lean publication checks and proofs |
+| [`scripts/`](../scripts/) | Verification, governance, regression cases and asset rendering |
+| [`.harness/canonical-pointer`](../.harness/canonical-pointer) | Published source revision and bundle digest |
+| [`specs/portfolio.yaml`](../specs/portfolio.yaml) | Cross-repository roles and constraints |
+| [`_archives/`](../_archives/) | Historical records outside the bundle |
 
-Community files: root [CONTRIBUTING.md](../CONTRIBUTING.md), [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md), [SECURITY.md](../SECURITY.md).
-
-
-## Canonical community files
-
-`CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, and `SECURITY.md` are at the repository root. This repository does not keep a second copy under `.github/`, because GitHub would show that copy instead of the root file.
+See the [contributor guide](../CONTRIBUTING.md), [security policy](../SECURITY.md)
+and [code of conduct](../CODE_OF_CONDUCT.md). For automated changes, read the
+[repository instructions](../AGENTS.md) and [factory overlay](factory-overlay.md).

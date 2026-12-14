@@ -21,8 +21,8 @@ source. All rule changes and OPA tests belong in
 | [`scripts/`](../scripts/) | Verification, governance, regression cases and asset rendering |
 | [`.harness/canonical-pointer`](../.harness/canonical-pointer) | Published source revision and bundle digest |
 | [`specs/portfolio.yaml`](../specs/portfolio.yaml) | Cross-repository roles and constraints |
-| [`_archives/`](../_archives/) | Historical records outside the bundle |
+| [Harness snapshots](archive/) | Historical records outside the bundle |
 
-See the [contributor guide](../.github/CONTRIBUTING.md), [security policy](../SECURITY.md)
+See the [contributor guide](../.github/CONTRIBUTING.md), [security policy](../.github/SECURITY.md)
 and [code of conduct](../.github/CODE_OF_CONDUCT.md). For automated changes, read the
 [repository instructions](../AGENTS.md) and [factory overlay](maintainers/factory-overlay.md).

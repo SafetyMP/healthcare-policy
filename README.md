@@ -7,9 +7,15 @@ and how each office handled earlier copies.
 [**Replay the incident**](https://safetymp.github.io/Healthcare-Data-Exchange/#operator) · [Verify the published files](docs/operations/verification.md) · [Documentation](docs/README.md)
 
 The [Healthcare Data Exchange](https://github.com/SafetyMP/Healthcare-Data-Exchange)
-hosts this synthetic exercise. Choose **Report the denial**, reveal earlier
-responses and decide whether the privacy team should investigate. The rule
-stays fixed while the evidence changes.
+hosts this synthetic exercise. Anna withdrew permission at 09:00. At 09:08 the
+service refused access. Before answering Anna, reveal what the service
+returned four minutes earlier. Find out who still owes her an explanation.
+
+**Try the technical check inside the case.** Start with File A, which has
+no matching response. Add a refusal for another team, then switch it to
+the team in Anna’s inquiry. Compare the recommendation each time. Reset
+the trial and check that your original report is intact. All of this
+happens in the browser.
 
 ## How the mirror fits
 
@@ -21,7 +27,7 @@ the receiving gateway can show how it answered a request.
 
 <a name="follow-a-research-access-request"></a>
 
-[Inspect the technical evidence](https://safetymp.github.io/Healthcare-Data-Exchange/#operator-guide/d/open/gateway/appendix) ·
+[Test a response](docs/operations/exchange-operations.md#test-one-response) ·
 [Evaluate independent releases](docs/operations/exchange-operations.md#measure-the-cost-of-independent-rule-publication)
 
 ## OPAL bundle

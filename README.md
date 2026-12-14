@@ -1,8 +1,8 @@
 # healthcare-policy
 
-**Can the privacy officer close a withdrawal inquiry?** A gateway denied
-the latest request for Anna’s record. Check the rest of the shift before
-telling her when access stopped.
+**Did Anna’s change reach every team?** Updating the consent form is one
+step. The privacy lead also needs to know what the records service released
+and how each office handled earlier copies.
 
 [**Replay the incident**](https://safetymp.github.io/Healthcare-Data-Exchange/#operator) · [Verify the published files](docs/operations/verification.md) · [Documentation](docs/README.md)
 
@@ -21,7 +21,7 @@ the receiving gateway can show how it answered a request.
 
 <a name="follow-a-research-access-request"></a>
 
-[Compare four gateway histories](https://safetymp.github.io/Healthcare-Data-Exchange/#operator/a) ·
+[Inspect the technical evidence](https://safetymp.github.io/Healthcare-Data-Exchange/#operator-guide/d/open/gateway/appendix) ·
 [Evaluate independent releases](docs/operations/exchange-operations.md#measure-the-cost-of-independent-rule-publication)
 
 ## OPAL bundle

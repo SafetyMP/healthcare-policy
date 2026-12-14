@@ -1,10 +1,10 @@
 # After consent changes
 
-[Replay the withdrawal](https://safetymp.github.io/Healthcare-Data-Exchange/#operator) as the exchange operator. The privacy officer needs to know whether the inquiry can close. Start with the latest response, choose a report, then reveal the full shift. A later denial cannot retract fields returned earlier. The example does not establish how the recipient handled them.
+[Replay the withdrawal](https://safetymp.github.io/Healthcare-Data-Exchange/#operator) as the privacy lead. Decide whether the inquiry can close. Start with the latest response, choose a report, then reveal the full shift. A later denial cannot retract fields returned earlier. The example does not establish how the recipient handled them.
 
 ![Separate rule and consent paths to OPA](../assets/policy-opal-flow.png)
 
-For a second pass, compare four synthetic files with the same team, record, purpose, withdrawal and published rule. Only the attached observations change. [Open the files](https://safetymp.github.io/Healthcare-Data-Exchange/#operator/a) · [Inspect the technical evidence](https://safetymp.github.io/Healthcare-Data-Exchange/#operator-guide)
+For existing training sessions, the earlier workspace retains four synthetic files with the same team, record, purpose, withdrawal and published rule. Only the attached observations change. [Open the files](https://safetymp.github.io/Healthcare-Data-Exchange/#operator/a) · [Inspect the technical evidence](https://safetymp.github.io/Healthcare-Data-Exchange/#operator-guide/d/open/gateway/appendix)
 
 ## Check the entire shift
 
@@ -42,11 +42,11 @@ For withdrawal handling, agree with the privacy officer and a patient representa
 
 ## Companion disclosure case
 
-The disclosure steward has a separate handoff. A study coordinator needs information to check a roster entry. Inspect the synthetic request, choose what the steward should prepare, and trace which fields the receiving team can use. Its worksheet compares manual review, a checklist and a shadow pilot for the desk. [Open the disclosure steward’s case](https://safetymp.github.io/Healthcare-Data-Exchange/#research-request)
+The [exchange director](https://safetymp.github.io/Healthcare-Data-Exchange/) compares three requests and checks which teams have what they need. Open **Would a pilot pay for itself?** to estimate how much time a pilot would need to free up.
 
 ## Verify a policy release
 
-The operator guide links the rule to the mirror revision and hash. A release engineer can compare the published bytes against the canonical revision that supplied them. [Trace the operator’s evidence](https://safetymp.github.io/Healthcare-Data-Exchange/#operator-guide) · [Mirror publication pointer](../../.harness/canonical-pointer)
+The operator guide links the rule to the mirror revision and hash. A release engineer can compare the published bytes against the canonical revision that supplied them. [Trace the operator’s evidence](https://safetymp.github.io/Healthcare-Data-Exchange/#operator-guide/d/open/gateway/appendix) · [Mirror publication pointer](../../.harness/canonical-pointer)
 
 To check the mirror alone, follow the [verification guide](verification.md). For the cross-repository checks, run these commands from a full Healthcare-Data-Exchange checkout with the mirror beside it. They check the working stamp and compare the published commit’s rule content against the mirror files and pointer.
 

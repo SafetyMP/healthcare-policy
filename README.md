@@ -38,20 +38,22 @@ For example, set research consent to false for a synthetic subject. Even with ma
 
 ## Verify the publication fingerprint with Lean
 
-From this checkout with Git, Bash, Python 3 and [Elan](https://github.com/leanprover/elan), run the local verification.
+From this checkout with Git, Bash, Python 3 and [Elan](https://github.com/leanprover/elan), inspect the available checks and run the local verification.
 
 ```bash
+./scripts/verify.sh --help
 ./scripts/verify.sh
 ```
 
 Expect `verify: ok`. [Compare against the canonical commit](docs/operations/verification.md#compare-with-the-canonical-commit)
-to check file names and contents as well. With a trusted full history of the exchange in the adjacent directory, run both checks in the same shell.
+to check file names and contents as well. With a trusted full history of the exchange in the adjacent directory, run the comparison. Use the second command for the comparison plus the same rejection tests used in CI.
 
 ```bash
-export CHEX_CANONICAL_CHECKOUT="$PWD/../Healthcare-Data-Exchange"
-./scripts/verify.sh
-./scripts/test-canonical-publication.sh
+./scripts/verify.sh --compare ../Healthcare-Data-Exchange
+./scripts/verify.sh --test-publication ../Healthcare-Data-Exchange
 ```
+
+The [command](scripts/verify.sh) accepts checkout paths relative to your working directory. The [argument checks](scripts/test-verify-cli.sh) reject unknown options or missing paths. Existing callers can keep using `CHEX_CANONICAL_CHECKOUT`.
 
 | Task | Implementation | What to check |
 | --- | --- | --- |

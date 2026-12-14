@@ -16,13 +16,14 @@ The script rejects tracked nested Rego files and policy tests in the mirror.
 ## Compare with the canonical commit
 
 Use a trusted checkout of the exchange’s `main` branch with full history beside
-this repository. From the mirror, run both commands in the same shell.
+this repository. From the mirror, choose the comparison alone or the comparison with failure fixtures.
 
 ```bash
-export CHEX_CANONICAL_CHECKOUT="$PWD/../Healthcare-Data-Exchange"
-./scripts/verify.sh
-./scripts/test-canonical-publication.sh
+./scripts/verify.sh --compare ../Healthcare-Data-Exchange
+./scripts/verify.sh --test-publication ../Healthcare-Data-Exchange
 ```
+
+Both forms accept a checkout path relative to the current directory. For existing scripts, `CHEX_CANONICAL_CHECKOUT` also enables comparison with the default command. Use `./scripts/verify.sh --help` for usage. Invalid arguments exit with status 2.
 
 The [CI workflow](../../.github/workflows/portfolio-verify.yml) supplies this checkout
 automatically. Git checks that the [recorded commit](../../.harness/canonical-pointer)

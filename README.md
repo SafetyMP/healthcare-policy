@@ -1,59 +1,14 @@
 # healthcare-policy
 
-**Can the director tell both offices the new rule is in force?**
+**Repository scope.** This Git repository distributes the Open Policy Agent (OPA) bundle for [Healthcare Data Exchange](https://github.com/SafetyMP/Healthcare-Data-Exchange). [OPAL](https://github.com/permitio/opal) tracks the published rule independently of gateway releases. The gateway receives patient consent separately.
 
-A research network changes the conditions for sharing records. Today the
-director coordinates separate software updates. The alternative is to publish
-one rule that each local system can adopt. That could save staff time. It also
-leaves the director responsible for finding any office that missed the change.
+> **[Business case · Did both offices adopt the new rule?](https://safetymp.github.io/Healthcare-Data-Exchange/#operator)**
+>
+> The exchange hosts a fictional rehearsal for a privacy director. Compare the staff time saved by publishing once with the work of checking each office. The exercise cannot confirm a real update or resolve a patient inquiry.
 
-[**Take the director’s seat**](https://safetymp.github.io/Healthcare-Data-Exchange/#operator) · [Compare the work](docs/operations/exchange-operations.md#measure-the-cost-of-independent-rule-publication) · [Technical verification](docs/operations/verification.md)
-
-Compare **Update separately** with **Publish once**. Check both offices.
-In this rehearsal, West can wait for Friday’s scheduled update or retry
-the shared version on Monday. Try announcing completion early. Compare
-the work at two systems and at six. Would you keep the way the offices
-coordinate today?
-
-### Anna asks a different question
-
-At 09:00 Anna withdrew permission for research. At 09:08 a request was
-refused. What happened at 09:04? Open the full history before calling her.
-Even if both offices have the current rule, you still need to know which
-permission each consulted, what it released and what happened to copies
-already sent.
-
-[Healthcare Data Exchange](https://github.com/SafetyMP/Healthcare-Data-Exchange)
-hosts this fictional exercise. The rule update and the withdrawal are separate
-examples. East and West are the offices in the rehearsal. North and South hold
-earlier copies in the investigation. The records cannot tell us what caused
-the 09:04 disclosure.
-
-**Try the technical check inside the case.** Start with File A, which has
-no matching response. Add a refusal for another team, then switch it to
-the team in Anna’s inquiry. Compare the recommendation each time. Reset
-the trial and check that your original report is intact. All of this
-happens in the browser.
-
-[SafetyMP · Eight minutes after withdrawal](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/policy.md)
-follows the people who owe Anna an answer. In a trial, measure the effort
-to confirm the rule at every office separately from the time to resolve
-her inquiry.
-
-## How the mirror fits
-
-This repository publishes the exchange’s Open Policy Agent rule bundle.
-[OPAL](https://github.com/permitio/opal) tracks the files so a rule can
-ship independently of a gateway release. Patient consent travels separately.
-A matching fingerprint identifies the publication. Only evidence from
-the receiving gateway can show how it answered a request.
-
+<a name="how-the-mirror-fits"></a>
 <a name="follow-a-research-access-request"></a>
-
-[Test a response](docs/operations/exchange-operations.md#test-one-response) ·
-[Evaluate independent releases](docs/operations/exchange-operations.md#measure-the-cost-of-independent-rule-publication)
-
-[Documentation index](docs/README.md)
+<a name="anna-asks-a-different-question"></a>
 
 ## OPAL bundle
 
@@ -62,6 +17,8 @@ the receiving gateway can show how it answered a request.
 | [`authz.rego`](authz.rego) | Published rule and its separate `data.consent` input |
 | [`.manifest`](.manifest) | The single bundle root, `chex` |
 | [Publication record](.harness/canonical-pointer) | Canonical revision and SHA-256 fingerprint |
+
+A matching digest identifies the published files. To investigate a specific access decision, inspect the [receiver evidence](docs/operations/exchange-operations.md#test-one-response) for the rule in use, the consent record and the response.
 
 ## Verify the publication fingerprint with Lean
 
@@ -80,4 +37,4 @@ to check file names and contents as well.
 Its [sync script](https://github.com/SafetyMP/Healthcare-Data-Exchange/blob/main/scripts/sync-policy-repo.sh)
 can push a release to this mirror. Verification requires no publication.
 
-[Contribute](.github/CONTRIBUTING.md) · [Report privately](SECURITY.md) · [Code of conduct](.github/CODE_OF_CONDUCT.md) · [Apache 2.0](LICENSE)
+[Documentation](docs/README.md) · [Contribute](.github/CONTRIBUTING.md) · [Report privately](.github/SECURITY.md) · [Code of conduct](.github/CODE_OF_CONDUCT.md) · [Apache 2.0](LICENSE)

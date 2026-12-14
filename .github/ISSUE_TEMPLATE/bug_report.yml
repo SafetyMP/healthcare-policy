@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thanks for reporting a bug. Include commands you ran and their output when possible.
-        This repo is an OPAL policy mirror — see [SECURITY.md](https://github.com/SafetyMP/healthcare-policy/blob/main/SECURITY.md).
+        This repo is an OPAL policy mirror — see [SECURITY.md](https://github.com/SafetyMP/healthcare-policy/blob/main/.github/SECURITY.md).
         **Do not edit `authz.rego` here.** Policy bugs belong on [Healthcare-Data-Exchange](https://github.com/SafetyMP/Healthcare-Data-Exchange) unless the defect is unique to this mirror (stale bundle, verify gap).
 
   - type: textarea

@@ -1,6 +1,8 @@
 # One shared rule and one person’s choice
 
-[Read the business case](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/policy.md) · [Verify the published files](verification.md)\n\n## When can the director announce the change?
+[Read the business case](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/policy.md) · [Verify the published files](verification.md)
+
+## When can the director announce the change?
 
 [Try both ways of updating the offices](https://safetymp.github.io/Healthcare-Data-Exchange/#operator). In this example, East can update on Monday. West has a Friday slot for changing its software. A shared rule can reach both on Monday if West retries successfully. In either case, an office must confirm which rule it actually uses.
 

@@ -7,7 +7,7 @@ published files without syncing policy or starting a gateway.
 
 With Git, Bash, Python 3 and Elan available, run `./scripts/verify.sh`.
 The [governance script](../../scripts/check-mirror-governance.sh) computes a SHA-256
-digest of the deployable Rego files. The [Lean check](../../formal/Publication.lean)
+digest of the deployable Rego files. The [Lean check](../../scripts/formal/Publication.lean)
 requires one canonical URL, a 40-character commit ID, a 64-character digest and
 a match with the computed digest. Both identifiers must be hexadecimal.
 It also requires exactly the `chex` root in [the manifest](../../.manifest).

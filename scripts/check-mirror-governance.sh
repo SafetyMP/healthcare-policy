@@ -40,7 +40,7 @@ if [[ ! -s "$ROOT/authz.rego" ]]; then
   errors=$((errors + 1))
 else
   actual="$(portfolio_rego_bundle_hash "$ROOT")"
-  if ! lean -DwarningAsError=true --run formal/Publication.lean .harness/canonical-pointer "$actual"; then
+  if ! lean -DwarningAsError=true --run scripts/formal/Publication.lean .harness/canonical-pointer "$actual"; then
     errors=$((errors + 1))
   fi
 fi

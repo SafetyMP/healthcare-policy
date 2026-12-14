@@ -18,7 +18,7 @@
 | [`.manifest`](.manifest) | The single bundle root, `chex` |
 | [Publication record](.harness/canonical-pointer) | Canonical revision and SHA-256 fingerprint |
 
-A matching digest identifies the published files. To investigate a specific access decision, inspect the [receiver evidence](docs/operations/exchange-operations.md#test-one-response) for the rule in use, the consent record and the response.
+The local digest checks the concatenated rule contents. An extra empty file can leave that digest unchanged. Compare with the canonical commit to check each filename and its contents. To investigate a specific access decision, inspect the [receiver evidence](docs/operations/exchange-operations.md#test-one-response) for the rule in use, the consent record and the response.
 
 ## Verify the publication fingerprint with Lean
 

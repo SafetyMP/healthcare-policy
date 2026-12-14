@@ -17,7 +17,7 @@ source. All rule changes and OPA tests belong in
 
 | Path | Responsibility |
 | --- | --- |
-| [`formal/`](../formal/) | Lean publication checks and proofs |
+| [`scripts/formal/`](../scripts/formal/) | Lean publication checks and proofs |
 | [`scripts/`](../scripts/) | Verification, governance, regression cases and asset rendering |
 | [`.harness/canonical-pointer`](../.harness/canonical-pointer) | Published source revision and bundle digest |
 | [`specs/portfolio.yaml`](../specs/portfolio.yaml) | Cross-repository roles and constraints |

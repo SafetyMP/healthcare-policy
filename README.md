@@ -31,7 +31,7 @@ Read [`package chex.authz`](authz.rego) alongside the [upstream policy tests](ht
 | Consent | `data.consent[input.subject_id][input.purpose]` must be true, including for derivatives. A missing entry cannot grant access. |
 | Exchange purpose | A missing or empty `tefca_xp` passes. Nonempty codes must be one of `T-TREAT`, `T-IAS` or `T-HCO`. This is a prototype allowlist. |
 | Residency | A matching jurisdiction passes. Different jurisdictions with a shared `eu-` or `us-` prefix can pass when `cross_bloc` is false. |
-| Derivative exception | For purpose `derivative`, both `cross_bloc` and `cross_bloc_permitted` must be true. Consent and purpose checks still apply. The exception sets `exception_label` to `cross_bloc_derivative`. |
+| Derivative exception | An ordinary `derivative` request can pass the residency rule above. To use the cross-bloc exception, the purpose must be `derivative` and both `cross_bloc` and `cross_bloc_permitted` must be true. Consent and purpose checks still apply. The exception sets `exception_label` to `cross_bloc_derivative`. |
 | Output | Read `allow` first. It defaults to false. For a refusal, inspect `deny_reason` for consent, purpose or residency. The rule returns an empty field list on denial, only `id` and `resourceType` under the exception, and additionally `name`, `birthDate` and `gender` for ordinary allows. |
 
 For example, set research consent to false for a synthetic subject. Even with matching jurisdictions and an empty purpose code, expect `allow = false`, `deny_reason = "consent_required"` and `min_necessary_fields = []`. Run behavior tests in the exchange. The checks below validate publication.

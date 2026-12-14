@@ -17,6 +17,12 @@ the team in Anna’s inquiry. Compare the recommendation each time. Reset
 the trial and check that your original report is intact. All of this
 happens in the browser.
 
+[SafetyMP · Eight minutes after withdrawal](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/policy.md)
+asks what the organization gains by publishing a rule faster. Compare
+the time until each office can account for its copy and the number of
+unanswered inquiries. Keep coordinated updates if they give the same
+answers with less work.
+
 ## How the mirror fits
 
 This repository publishes the exchange’s Open Policy Agent rule bundle.

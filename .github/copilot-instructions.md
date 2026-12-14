@@ -19,7 +19,7 @@ It is not a standalone product. Do not invent authorization policy.
 Change policy on Healthcare-Data-Exchange, then run that repo's
 `scripts/sync-policy-repo.sh`. This mirror does not contain that script.
 Community contract: [AGENTS.md](../AGENTS.md).
-Design posture: [docs/DESIGN-PIVOT.md](../docs/DESIGN-PIVOT.md).
+Design posture: [Mirror scope](../docs/maintainers/DESIGN-PIVOT.md).
 
 ## Coding standards
 

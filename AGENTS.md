@@ -8,7 +8,7 @@ This repository is an **OPAL policy mirror**, not a standalone product.
 2. **Canonical repo** is Healthcare-Data-Exchange. Clone that repo to change policy, then run its `scripts/sync-policy-repo.sh`. This mirror does not contain that script.
 3. **Verify** with `./scripts/verify.sh`. Do not claim green from prose.
 
-Site/factory overlay: [docs/factory-overlay.md](docs/factory-overlay.md). Design posture: [docs/DESIGN-PIVOT.md](docs/DESIGN-PIVOT.md).
+Site/factory overlay: [Factory overlay](docs/maintainers/factory-overlay.md). Design posture: [Mirror scope](docs/maintainers/DESIGN-PIVOT.md).
 
 ## Commands
 

@@ -1,83 +1,52 @@
 # healthcare-policy
 
-**What can the privacy officer tell Anna?** At 09:00 Anna withdraws research
-permission. You operate the gateway that controls access to her record.
-Before the next roster review, the privacy officer asks whether the gateway
-returned any fields to the study team after 09:00. A premature
-assurance could mislead Anna. A blanket hold could delay unrelated work.
+**Can the privacy officer close a withdrawal inquiry?** A gateway denied
+the latest request for Anna’s record. Check the rest of the shift before
+telling her when access stopped.
 
-[Compare four fictional shift files](https://safetymp.github.io/Healthcare-Data-Exchange/#operator)
-and decide whether to confirm a particular denial, request verification or
-flag a permitted read. The rule and Anna’s consent reach the gateway through
-separate channels.
+[**Replay the incident**](https://safetymp.github.io/Healthcare-Data-Exchange/#operator) · [Verify the published files](docs/operations/verification.md) · [Documentation](docs/README.md)
 
-## What this mirror publishes
+The [Healthcare Data Exchange](https://github.com/SafetyMP/Healthcare-Data-Exchange)
+hosts this synthetic exercise. Choose **Report the denial**, reveal earlier
+responses and decide whether the privacy team should investigate. The rule
+stays fixed while the evidence changes.
 
-This repository publishes the Open Policy Agent (OPA) rule bundle that OPAL
-tracks for the synthetic [Healthcare Data Exchange](https://github.com/SafetyMP/Healthcare-Data-Exchange).
-**Do not edit Rego here.** The exchange owns the
-[canonical rules and tests](https://github.com/SafetyMP/Healthcare-Data-Exchange/tree/main/policy).
+## How the mirror fits
 
-[Verify a checkout](#verify-the-publication-fingerprint-with-lean) ·
-[Inspect the publication record](.harness/canonical-pointer) ·
-[Documentation](docs/README.md)
+This repository publishes the exchange’s Open Policy Agent rule bundle.
+[OPAL](https://github.com/permitio/opal) tracks the files so a rule can
+ship independently of a gateway release. Patient consent travels separately.
+A matching fingerprint identifies the publication. Only evidence from
+the receiving gateway can show how it answered a request.
 
-[![Mirror checks](https://github.com/SafetyMP/healthcare-policy/actions/workflows/portfolio-verify.yml/badge.svg)](https://github.com/SafetyMP/healthcare-policy/actions/workflows/portfolio-verify.yml)
+<a name="follow-a-research-access-request"></a>
+
+[Compare four gateway histories](https://safetymp.github.io/Healthcare-Data-Exchange/#operator/a) ·
+[Evaluate independent releases](docs/operations/exchange-operations.md#measure-the-cost-of-independent-rule-publication)
 
 ## OPAL bundle
 
-| File | What to inspect |
+| File | Inspect |
 | --- | --- |
-| [`authz.rego`](authz.rego) | Published `chex.authz` rule. It reads consent separately from `data.consent`. |
+| [`authz.rego`](authz.rego) | Published rule and its separate `data.consent` input |
 | [`.manifest`](.manifest) | The single bundle root, `chex` |
-| [`.harness/canonical-pointer`](.harness/canonical-pointer) | Source URL, canonical commit and SHA-256 fingerprint of the published Rego files |
+| [Publication record](.harness/canonical-pointer) | Canonical revision and SHA-256 fingerprint |
 
 ## Verify the publication fingerprint with Lean
 
-With Git, Bash, Python 3 and [Elan](https://github.com/leanprover/elan) available,
-run the following from the repository root. Elan uses the [pinned Lean version](lean-toolchain).
+From this checkout with Git, Bash, Python 3 and [Elan](https://github.com/leanprover/elan), run the local verification.
 
 ```bash
 ./scripts/verify.sh
 ```
 
-Expect `verify: ok`. The local check compares the bundle with its recorded
-fingerprint and checks the manifest. To compare file names and contents against
-the canonical commit too, follow the [publication verification guide](docs/verification.md).
-A matching bundle alone cannot show which rule or consent update a gateway used.
-
-<a name="follow-a-research-access-request"></a>
-
-## How the mirror fits
-
-The published rule is the same in all four files. In
-[File D](https://safetymp.github.io/Healthcare-Data-Exchange/#operator/d)
-the 09:08 response shows a denial. Check the earlier response before
-briefing the privacy officer. Which part of the answer can you establish
-from each of these records?
-
-1. **Rule publication.** The [mirror check](scripts/check-mirror-governance.sh)
-   identifies the bundle under review.
-2. **Consent update.** The [consent service](https://github.com/SafetyMP/Healthcare-Data-Exchange/blob/main/services/consent-service/chex_consent/opal_publish.py)
-   asks OPAL to refresh a separate data input.
-3. **Receiver observation.** Check the endpoint, time, requester, patient,
-   purpose and denial reason. The [technical guide](https://safetymp.github.io/Healthcare-Data-Exchange/#operator-guide)
-   explains which conclusions the available record supports.
-
-![Separate rule and consent paths to OPA](docs/assets/policy-opal-flow.png)
-
-See the [operations guide](docs/exchange-operations.md) for the gateway probe,
-the companion disclosure case and the cost of maintaining independent publication.
+Expect `verify: ok`. [Compare against the canonical commit](docs/operations/verification.md#compare-with-the-canonical-commit)
+to check file names and contents as well.
 
 ## Canonical workflow
 
-Propose policy changes in [Healthcare Data Exchange](https://github.com/SafetyMP/Healthcare-Data-Exchange).
-That project owns the [sync script](https://github.com/SafetyMP/Healthcare-Data-Exchange/blob/main/scripts/sync-policy-repo.sh).
-Its default mode can push to this mirror. No publication step is needed to inspect
-or verify a checkout. See [ADR 0007](https://github.com/SafetyMP/Healthcare-Data-Exchange/blob/main/docs/adr/0007-opal-policy-mirror.md)
-for the distribution design.
+**Do not edit Rego here.** Propose changes to the exchange’s [rules and tests](https://github.com/SafetyMP/Healthcare-Data-Exchange/tree/main/policy).
+Its [sync script](https://github.com/SafetyMP/Healthcare-Data-Exchange/blob/main/scripts/sync-policy-repo.sh)
+can push a release to this mirror. Verification requires no publication.
 
-## License and security
-
-[Contributing](CONTRIBUTING.md) · [Private security reporting](SECURITY.md) ·
-[Code of conduct](CODE_OF_CONDUCT.md) · [Apache License 2.0](LICENSE)
+[Contribute](.github/CONTRIBUTING.md) · [Report privately](SECURITY.md) · [Code of conduct](.github/CODE_OF_CONDUCT.md) · [Apache 2.0](LICENSE)

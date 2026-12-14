@@ -8,14 +8,14 @@ Clone that repo to change policy, then run `./scripts/sync-policy-repo.sh`.
 
 ## Docs
 
-- [Documentation index](docs/README.md) and [publication verification](docs/verification.md)
+- [Documentation index](docs/README.md) and [publication verification](docs/operations/verification.md)
 - [Exchange operator case](https://safetymp.github.io/Healthcare-Data-Exchange/#operator) and [technical guide](https://safetymp.github.io/Healthcare-Data-Exchange/#operator-guide) for the receiving gateway’s withdrawal evidence.
-- [Operations guide](docs/exchange-operations.md) for the release investment decision and separate disclosure desk.
+- [Operations guide](docs/operations/exchange-operations.md) for the release investment decision and separate disclosure desk.
 
 - [AGENTS.md](AGENTS.md): community contract (do not edit Rego, canonical repo, verify)
 - [README.md](README.md): mirror role and sync workflow
-- [docs/DESIGN-PIVOT.md](docs/DESIGN-PIVOT.md): remain a mirror; never a second HIE
-- [CONTRIBUTING.md](CONTRIBUTING.md): PRs that edit `authz.rego` are rejected
+- [Mirror scope](docs/maintainers/DESIGN-PIVOT.md): remain a mirror; never a second HIE
+- [CONTRIBUTING.md](.github/CONTRIBUTING.md): PRs that edit `authz.rego` are rejected
 
 ## Verify
 

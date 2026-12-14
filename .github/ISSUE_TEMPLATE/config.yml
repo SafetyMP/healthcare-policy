@@ -7,5 +7,5 @@ contact_links:
     url: https://github.com/SafetyMP/Healthcare-Data-Exchange
     about: Do not edit authz.rego here. Open policy work on Healthcare-Data-Exchange, then sync.
   - name: Contributing guide
-    url: https://github.com/SafetyMP/healthcare-policy/blob/main/CONTRIBUTING.md
+    url: https://github.com/SafetyMP/healthcare-policy/blob/main/.github/CONTRIBUTING.md
     about: Mirror rules, verify, and why Rego PRs are rejected.

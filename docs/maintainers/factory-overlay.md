@@ -1,6 +1,6 @@
 # Factory overlay
 
-Community contributors and coding agents: start at [AGENTS.md](../AGENTS.md). The following site-contract and corporate-handoff text is the factory overlay (moved from the former AGENTS.md lead).
+Community contributors and coding agents: start at [AGENTS.md](../../AGENTS.md). The following site-contract and corporate-handoff text is the factory overlay (moved from the former AGENTS.md lead).
 
 # Site contract
 

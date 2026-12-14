@@ -1,6 +1,10 @@
-# Research consent and exchange operations
+# After consent changes
 
-The privacy officer needs an answer about a particular receiving gateway after a patient withdraws research permission. The data steward records the withdrawal. The exchange operator traces it to the gateway that handles the next matching request. Four fictional files ask about the same team, patient, purpose, withdrawal and published rule. Only the attached gateway observations change. Choose what to report, then inspect the result with the officer’s question in mind. [Open the operator case](https://safetymp.github.io/Healthcare-Data-Exchange/#operator) · [Open its technical guide](https://safetymp.github.io/Healthcare-Data-Exchange/#operator-guide)
+[Replay the withdrawal](https://safetymp.github.io/Healthcare-Data-Exchange/#operator) as the exchange operator. The privacy officer needs to know whether the inquiry can close. Start with the latest response, choose a report, then reveal the full shift. A later denial cannot retract fields returned earlier. The example does not establish how the recipient handled them.
+
+![Separate rule and consent paths to OPA](../assets/policy-opal-flow.png)
+
+For a second pass, compare four synthetic files with the same team, record, purpose, withdrawal and published rule. Only the attached observations change. [Open the files](https://safetymp.github.io/Healthcare-Data-Exchange/#operator/a) · [Inspect the technical evidence](https://safetymp.github.io/Healthcare-Data-Exchange/#operator-guide)
 
 ## Check the entire shift
 
@@ -42,7 +46,7 @@ The disclosure steward has a separate handoff. A study coordinator needs informa
 
 ## Verify a policy release
 
-The operator guide links the rule to the mirror revision and hash. A release engineer can compare the published bytes against the canonical revision that supplied them. [Trace the operator’s evidence](https://safetymp.github.io/Healthcare-Data-Exchange/#operator-guide) · [Mirror publication pointer](../.harness/canonical-pointer)
+The operator guide links the rule to the mirror revision and hash. A release engineer can compare the published bytes against the canonical revision that supplied them. [Trace the operator’s evidence](https://safetymp.github.io/Healthcare-Data-Exchange/#operator-guide) · [Mirror publication pointer](../../.harness/canonical-pointer)
 
 To check the mirror alone, follow the [verification guide](verification.md). For the cross-repository checks, run these commands from a full Healthcare-Data-Exchange checkout with the mirror beside it. They check the working stamp and compare the published commit’s rule content against the mirror files and pointer.
 

@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Read [DESIGN-PIVOT.md](https://github.com/SafetyMP/healthcare-policy/blob/main/docs/DESIGN-PIVOT.md) before filing.
+        Read [DESIGN-PIVOT.md](https://github.com/SafetyMP/healthcare-policy/blob/main/docs/maintainers/DESIGN-PIVOT.md) before filing.
         This repo stays an OPAL **mirror**. It must not grow a UI or become a second HIE.
         Policy and product work belongs on [Healthcare-Data-Exchange](https://github.com/SafetyMP/Healthcare-Data-Exchange).
 

@@ -15,4 +15,4 @@ This mirror does not contain that script.
 Mirror-only defects (stale `.harness/canonical-pointer`, verify-script gaps, docs)
 may be proposed here. Run `./scripts/verify.sh` before opening a PR.
 
-See [AGENTS.md](AGENTS.md) and [docs/DESIGN-PIVOT.md](docs/DESIGN-PIVOT.md).
+See [AGENTS.md](../AGENTS.md) and [Mirror scope](../docs/maintainers/DESIGN-PIVOT.md).

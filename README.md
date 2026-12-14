@@ -6,7 +6,7 @@
 >
 > The exchange hosts a fictional rehearsal for a privacy director. Compare the staff time saved by publishing once with the work of checking each office. The exercise cannot confirm a real update or resolve a patient inquiry.
 
-[Bundle](#opal-bundle) · [Decision contract](#decision-contract) · [Local checks](#verify-the-publication-fingerprint-with-lean) · [Upstream changes](#canonical-workflow)
+[Bundle](#opal-bundle) · [Decision contract](#decision-contract) · [Exercise a rule](#exercise-a-rule) · [Check a receiver](#check-a-receiver) · [Local checks](#verify-the-publication-fingerprint-with-lean) · [Upstream changes](#canonical-workflow)
 
 <a name="how-the-mirror-fits"></a>
 <a name="follow-a-research-access-request"></a>
@@ -36,6 +36,35 @@ Read [`package chex.authz`](authz.rego) alongside the [upstream policy tests](ht
 
 For example, set research consent to false for a synthetic subject. Even with matching jurisdictions and an empty purpose code, expect `allow = false`, `deny_reason = "consent_required"` and `min_necessary_fields = []`. Run behavior tests in the exchange. The checks below validate publication.
 
+## Exercise a rule
+
+There are three separate things to test. OPA evaluates the rule on supplied inputs. The publication verifier compares deployment files. The exchange observes a running receiver. A successful result at one step cannot replace the other two.
+
+From this directory with OPA 1.x, run an isolated decision on synthetic data. The query supplies consent for this evaluation only. It leaves the published rule and the exchange untouched.
+
+```sh
+opa eval --format pretty --data authz.rego '
+  data.chex.authz
+  with input as {
+    "subject_id": "example", "purpose": "derivative", "tefca_xp": "T-TREAT",
+    "requester_jurisdiction": "us-mo", "home_jurisdiction": "eu-de",
+    "cross_bloc": true, "cross_bloc_permitted": true
+  }
+  with data.consent as {"example": {"derivative": true}}'
+```
+
+Read `allow` first. In this example the exception permits two fields even though the ordinary residency rule fails. The raw object can include `deny_reason = "residency_denied"` on that successful result. **Display a reason only when `allow` is false.** Change one input at a time, starting from the example each time.
+
+| Change | Expected result | What it demonstrates |
+| --- | --- | --- |
+| None | Allow, `cross_bloc_derivative`, two fields | The exception narrows the returned fields. |
+| Set `cross_bloc_permitted` to false | Deny, `residency_denied`, no fields | The ordinary residency rule cannot authorize this pair. |
+| Set `tefca_xp` to `OTHER` | Deny, `xp_denied`, no fields | The exception still checks the exchange purpose. |
+| Set the consent value to false | Deny, `consent_required`, no fields | Consent arrives separately from the published files. |
+| Change the requester to `eu-de` and clear both flags to false | Allow, empty exception label, five fields | The same purpose can qualify through ordinary residency. |
+
+With the exchange source in the adjacent directory, run `opa test --v0-compatible ../Healthcare-Data-Exchange/policy`. The upstream tests use older rule syntax. This command tests that checkout, which can be ahead of the published revision. Use the comparison below to identify the publication.
+
 ## Verify the publication fingerprint with Lean
 
 From this checkout with Git, Bash, Python 3 and [Elan](https://github.com/leanprover/elan), inspect the available checks and run the local verification.
@@ -63,6 +92,16 @@ The [command](scripts/verify.sh) accepts checkout paths relative to your working
 | Check repository hygiene | [Verification sequence](scripts/harness/verify.sh), [scaffold](scripts/check-harness.sh), [placeholder check](scripts/check-stub-canary.sh) and [tracked text checks](scripts/check-public-pii.sh) | Validate the repository contract, selected hook syntax and specified patterns in published text. The separate [adversarial wrapper](scripts/harness/adversarial.sh) has no active probes. |
 
 Neither verification mode establishes which rule or consent value a gateway loaded. For that question, use the exchange’s [running receiver check](https://github.com/SafetyMP/Healthcare-Data-Exchange/blob/main/docs/operations/exchange-operations.md#observe-a-consent-mutation-at-one-running-receiver).
+
+## Check a receiver
+
+In the hosted case, open **Technical** to compare synthetic requests and publication evidence. For a local integration, use the [exchange observer](https://github.com/SafetyMP/Healthcare-Data-Exchange/blob/main/scripts/observe_receiver.py) and [its tests](https://github.com/SafetyMP/Healthcare-Data-Exchange/blob/main/scripts/test_receiver_observation.py). The mirror has no running gateway or consent store.
+
+1. Compare the receiver’s policy bytes with the expected publication and identify the requested grant or withdrawal.
+2. Check the consent revision as well as the value. An older value of false is insufficient evidence that the newest withdrawal arrived.
+3. Look for the matching read after a grant or a consent-specific refusal after a withdrawal. A different requester, an earlier response or a residency denial does not demonstrate the effect of that withdrawal.
+
+The [receiver checks](https://github.com/SafetyMP/Healthcare-Data-Exchange/blob/main/scripts/formal/Receiver.lean) address one observed endpoint. Repeat per receiver. None of these checks can recall earlier copies.
 
 ## Canonical workflow
 

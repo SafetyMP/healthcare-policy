@@ -1,15 +1,33 @@
 # healthcare-policy
 
-**Did Anna’s change reach every team?** Updating the consent form is one
-step. The privacy lead also needs to know what the records service released
-and how each office handled earlier copies.
+**Can the director tell both offices the new rule is in force?**
 
-[**Replay the incident**](https://safetymp.github.io/Healthcare-Data-Exchange/#operator) · [Verify the published files](docs/operations/verification.md) · [Documentation](docs/README.md)
+A research network changes the conditions for sharing records. Today the
+director coordinates separate software updates. The alternative is to publish
+one rule that each local system can adopt. That could save staff time. It also
+leaves the director responsible for finding any office that missed the change.
 
-The [Healthcare Data Exchange](https://github.com/SafetyMP/Healthcare-Data-Exchange)
-hosts this synthetic exercise. Anna withdrew permission at 09:00. At 09:08 the
-service refused access. Before answering Anna, reveal what the service
-returned four minutes earlier. Find out who still owes her an explanation.
+[**Take the director’s seat**](https://safetymp.github.io/Healthcare-Data-Exchange/#operator) · [Compare the work](docs/operations/exchange-operations.md#measure-the-cost-of-independent-rule-publication) · [Technical verification](docs/operations/verification.md)
+
+Compare **Update separately** with **Publish once**. Check both offices.
+In this rehearsal, West can wait for Friday’s scheduled update or retry
+the shared version on Monday. Try announcing completion early. Compare
+the work at two systems and at six. Would you keep the way the offices
+coordinate today?
+
+### Anna asks a different question
+
+At 09:00 Anna withdrew permission for research. At 09:08 a request was
+refused. What happened at 09:04? Open the full history before calling her.
+Even if both offices have the current rule, you still need to know which
+permission each consulted, what it released and what happened to copies
+already sent.
+
+[Healthcare Data Exchange](https://github.com/SafetyMP/Healthcare-Data-Exchange)
+hosts this fictional exercise. The rule update and the withdrawal are separate
+examples. East and West are the offices in the rehearsal. North and South hold
+earlier copies in the investigation. The records cannot tell us what caused
+the 09:04 disclosure.
 
 **Try the technical check inside the case.** Start with File A, which has
 no matching response. Add a refusal for another team, then switch it to
@@ -18,10 +36,9 @@ the trial and check that your original report is intact. All of this
 happens in the browser.
 
 [SafetyMP · Eight minutes after withdrawal](https://github.com/SafetyMP/SafetyMP/blob/main/docs/lessons/policy.md)
-asks what the organization gains by publishing a rule faster. Compare
-the time until each office can account for its copy and the number of
-unanswered inquiries. Keep coordinated updates if they give the same
-answers with less work.
+follows the people who owe Anna an answer. In a trial, measure the effort
+to confirm the rule at every office separately from the time to resolve
+her inquiry.
 
 ## How the mirror fits
 
@@ -35,6 +52,8 @@ the receiving gateway can show how it answered a request.
 
 [Test a response](docs/operations/exchange-operations.md#test-one-response) ·
 [Evaluate independent releases](docs/operations/exchange-operations.md#measure-the-cost-of-independent-rule-publication)
+
+[Documentation index](docs/README.md)
 
 ## OPAL bundle
 

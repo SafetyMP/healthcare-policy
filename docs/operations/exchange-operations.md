@@ -4,13 +4,22 @@
 
 ![Separate rule and consent paths to OPA](../assets/policy-opal-flow.png)
 
-For existing training sessions, the earlier workspace retains four synthetic files with the same team, record, purpose, withdrawal and published rule. Only the attached observations change. [Open the files](https://safetymp.github.io/Healthcare-Data-Exchange/#operator/a) · [Inspect the technical evidence](https://safetymp.github.io/Healthcare-Data-Exchange/#operator-guide/d/open/gateway/appendix)
+## Test one response
+
+In the [access review](https://safetymp.github.io/Healthcare-Data-Exchange/#operator), select File A and decide what to tell the privacy officer. Open the technical section. The original column preserves the evidence for the report. The trial adds a fictional 09:09 response. Change one fact at a time.
+
+| Change in the trial | What the reviewer should see |
+| --- | --- |
+| Add a consent refusal for the Registry team | The visiting team’s result remains unknown. |
+| Switch to the team in the inquiry | A refusal with no returned fields supports a statement about this one request. |
+| Change the reason to a regional restriction | This result cannot show how the service applied Anna’s consent. |
+| Return one field despite the refusal | Investigate what was shared, even though the response says access was refused. |
+
+Reset the response. File A still lacks the evidence needed to close the inquiry. Try File D. A later refusal cannot erase the earlier release. A technical comparison changes the example being tested and leaves the actual report for the privacy lead to decide.
 
 ## Check the entire shift
 
-Look for a research read by the EU visiting team for Anna at the European gateway, after 09:00 and through 09:10 UTC. Try a file before opening the worked answers.
-
-[File A](https://safetymp.github.io/Healthcare-Data-Exchange/#operator/a) · [File B](https://safetymp.github.io/Healthcare-Data-Exchange/#operator/b) · [File C](https://safetymp.github.io/Healthcare-Data-Exchange/#operator/c) · [File D](https://safetymp.github.io/Healthcare-Data-Exchange/#operator/d)
+Look for a research read by the EU visiting team for Anna at the European gateway, after 09:00 and through 09:10 UTC. Compare files A through D in the same access review before opening the worked answers.
 
 <details>
 <summary>Compare your handoff with the records</summary>
@@ -46,7 +55,7 @@ The [exchange director](https://safetymp.github.io/Healthcare-Data-Exchange/) co
 
 ## Verify a policy release
 
-The operator guide links the rule to the mirror revision and hash. A release engineer can compare the published bytes against the canonical revision that supplied them. [Trace the operator’s evidence](https://safetymp.github.io/Healthcare-Data-Exchange/#operator-guide/d/open/gateway/appendix) · [Mirror publication pointer](../../.harness/canonical-pointer)
+The operator guide links the rule to the mirror revision and hash. A release engineer can compare the published bytes against the canonical revision that supplied them. [Compare responses](#test-one-response) · [Mirror publication pointer](../../.harness/canonical-pointer)
 
 To check the mirror alone, follow the [verification guide](verification.md). For the cross-repository checks, run these commands from a full Healthcare-Data-Exchange checkout with the mirror beside it. They check the working stamp and compare the published commit’s rule content against the mirror files and pointer.
 

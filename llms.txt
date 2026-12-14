@@ -9,7 +9,7 @@ Clone that repo to change policy, then run `./scripts/sync-policy-repo.sh`.
 ## Docs
 
 - [Documentation index](docs/README.md) and [publication verification](docs/operations/verification.md)
-- [Exchange operator case](https://safetymp.github.io/Healthcare-Data-Exchange/#operator) and [technical guide](https://safetymp.github.io/Healthcare-Data-Exchange/#operator-guide/d/open/gateway/appendix) for the receiving gateway’s withdrawal evidence.
+- [Exchange operator case](https://safetymp.github.io/Healthcare-Data-Exchange/#operator) and [in-browser response comparison](docs/operations/exchange-operations.md#test-one-response) for the receiving gateway’s withdrawal evidence.
 - [Operations guide](docs/operations/exchange-operations.md) for the release investment decision and separate disclosure desk.
 
 - [AGENTS.md](AGENTS.md): community contract (do not edit Rego, canonical repo, verify)

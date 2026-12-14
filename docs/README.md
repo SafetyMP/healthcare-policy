@@ -7,6 +7,7 @@ source. All rule changes and OPA tests belong in
 | Task | Start here |
 | --- | --- |
 | Review what was published | [Bundle files](../README.md#opal-bundle) and [verification commands](operations/verification.md) |
+| Decide whether one publication helps the network | [Director’s exercise](https://safetymp.github.io/Healthcare-Data-Exchange/#operator) and [receiver checks](operations/exchange-operations.md#when-can-the-director-announce-the-change) |
 | Investigate one gateway after a withdrawal | [Operator exercise](https://safetymp.github.io/Healthcare-Data-Exchange/#operator) and [operations guide](operations/exchange-operations.md) |
 | Compare joint and independent releases | [Release effort and receiver coverage](operations/exchange-operations.md#measure-the-cost-of-independent-rule-publication) |
 | Understand the mirror’s scope | [Design history](maintainers/DESIGN-PIVOT.md) and [canonical distribution decision](https://github.com/SafetyMP/Healthcare-Data-Exchange/blob/main/docs/adr/0007-opal-policy-mirror.md) |

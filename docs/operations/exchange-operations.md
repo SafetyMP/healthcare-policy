@@ -1,4 +1,20 @@
-# After consent changes
+# One shared rule and one person’s choice
+
+## When can the director announce the change?
+
+[Try both ways of updating the offices](https://safetymp.github.io/Healthcare-Data-Exchange/#operator). In this example, East can update on Monday. West has a Friday slot for changing its software. A shared rule can reach both on Monday if West retries successfully. In either case, an office must confirm which rule it actually uses.
+
+| Evidence in the rehearsal | What the director can say | Who acts next |
+| --- | --- | --- |
+| The central team published a revision. | A new version is available. | Each office checks the version in use. |
+| East confirms the revision. West reports the old version. | Only East has confirmed. | West investigates and checks again. |
+| Both offices confirm the revision. | Both had the intended rule at the time of the check. | The privacy lead still needs the request history for a personal inquiry. |
+
+The comparison concerns the work of distributing a rule. A patient’s individual decision reaches the local systems separately. Neither rehearsal identifies the cause of an event in Anna’s history.
+
+<a id="after-consent-changes"></a>
+
+## After consent changes
 
 [Replay the withdrawal](https://safetymp.github.io/Healthcare-Data-Exchange/#operator) as the privacy lead. Decide whether the inquiry can close. Start with the latest response, choose a report, then reveal the full shift. A later denial cannot retract fields returned earlier. The example does not establish how the recipient handled them.
 
